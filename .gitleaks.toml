@@ -1,0 +1,47 @@
+[extend]
+useDefault = true
+
+# Match the reported part of a formal parameter declaration, including its type.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['^src/win32-commctrl\.ads$']
+regexTarget = "match"
+regexes = ['^Key[ \t]*:[ \t]*Win32\.LPCW?STR;$']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['^src/win32-lmbrowsr\.ads$']
+regexTarget = "match"
+regexes = ['^ClientLevel[ \t]*:[ \t]*Win32\.USHORT;$']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['^src/win32-sql\.ads$']
+regexTarget = "match"
+regexes = ['^AuthStr[ \t]*:[ \t]*Win32\.PUCHAR;$']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['^src/win32-winbase\.ads$']
+regexTarget = "match"
+regexes = [
+  '^Key[ \t]*:[ \t]*Win32\.PULONG_PTR;$',
+  '^KeyName[ \t]*:[ \t]*Win32\.LPCW?STR;$',
+  '^(ClientToken|Token|TokenHandle)[ \t]*:[ \t]*Win32\.Winnt\.HANDLE;$',
+  '^TokenInformation[ \t]*:[ \t]*Win32\.LPVOID;$',
+]
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['^src/win32-winnetwk\.ads$', '^src/win32-winsvc\.ads$']
+regexTarget = "match"
+regexes = ['^Password[ \t]*:[ \t]*Win32\.LPCW?STR;$']
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['^src/win32-winreg\.ads$']
+regexTarget = "match"
+regexes = ['^Key[ \t]*:[ \t]*Win32\.(Winreg\.HKEY|LPCW?STR);$']
