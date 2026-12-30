@@ -59,7 +59,7 @@ package Win32.crt.Stdio is
    SYS_OPEN     : constant := 20;
    TMP_MAX      : constant := 32767;
 
-   subtype fpos_t is Win32.LONG;
+   type fpos_t is new Interfaces.Integer_64;
 
    IOREAD  : constant := 16#0001#;
    IOWRT   : constant := 16#0002#;
@@ -171,7 +171,7 @@ package Win32.crt.Stdio is
 
    function fsetpos
      (stream : in FILE_Access;
-      pos    : access Win32.LONG)
+      pos    : access fpos_t)
       return Win32.INT;
 
    function fseek

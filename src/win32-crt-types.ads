@@ -21,7 +21,9 @@ with Win32;
 
 package Win32.crt.Types is
 
-   type time_t is new Win32.LONG;
+   type time_t is new Win32.LONG_PTR;
+   --  32 bits on x86 and 64 bits on x64, as in msvcrt.dll
+
    type ino_t is new Win32.USHORT;
    type dev_t is new Win32.UINT;
    type off_t is new Win32.LONG;

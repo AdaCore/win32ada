@@ -105,6 +105,12 @@ procedure Driver is
       Text_IO.Put_Line (A_File, "with Win32.Ddeml;");
       Text_IO.Put_Line (A_File, "with Win32.Dde;");
       Text_IO.Put_Line (A_File, "with Win32.Accctrl;");
+      Text_IO.Put_Line (A_File, "with Win32.crt.Io;");
+      Text_IO.Put_Line (A_File, "with Win32.crt.Stat;");
+      Text_IO.Put_Line (A_File, "with Win32.crt.Stdio;");
+      Text_IO.Put_Line (A_File, "with Win32.crt.Timeb;");
+      Text_IO.Put_Line (A_File, "with Win32.crt.Types;");
+      Text_IO.Put_Line (A_File, "with Win32.crt.Utime;");
       Text_IO.Put_Line (A_File, "procedure RunCheck is");
       Text_IO.Put_Line (A_File, "   use Ada;");
       Text_IO.Put_Line (A_File, "   use Ada.Strings.Unbounded;");
@@ -118,6 +124,7 @@ procedure Driver is
       Text_IO.Put_Line (A_File, "   use Win32.Ddeml;");
       Text_IO.Put_Line (A_File, "   use Win32.Dde;");
       Text_IO.Put_Line (A_File, "   use Win32.Accctrl;");
+      Text_IO.Put_Line (A_File, "   use Win32.crt;");
       Text_IO.Put_Line (A_File, "   Errors : Natural := 0;");
       Text_IO.Put_Line (A_File, "   Checks : Natural := 0;");
       Text_IO.Put_Line (A_File, "   Xfail  : Unbounded_String;");
@@ -125,8 +132,26 @@ procedure Driver is
 
       --  C
 
+      --  Win32Ada uses msvcrt.dll, where time_t is 32 bits wide on x86
+
+      Text_IO.Put_Line (C_File, "#ifndef _WIN64");
+      Text_IO.Put_Line (C_File, "#define _USE_32BIT_TIME_T");
+      Text_IO.Put_Line (C_File, "#endif");
+
       Text_IO.Put_Line (C_File, "#include <windows.h>");
       Text_IO.Put_Line (C_File, "#include <aclapi.h>");
+      Text_IO.Put_Line (C_File, "#include <io.h>");
+      Text_IO.Put_Line (C_File, "#include <stdio.h>");
+      Text_IO.Put_Line (C_File, "#include <sys/stat.h>");
+      Text_IO.Put_Line (C_File, "#include <sys/timeb.h>");
+      Text_IO.Put_Line (C_File, "#include <sys/utime.h>");
+
+      --  The Ada names of the C run-time structures
+
+      Text_IO.Put_Line (C_File, "typedef struct _finddata_t finddata_t;");
+      Text_IO.Put_Line (C_File, "typedef struct _stat struct_stat;");
+      Text_IO.Put_Line (C_File, "typedef struct _timeb timeb;");
+      Text_IO.Put_Line (C_File, "typedef struct _utimbuf utimbuf;");
    end Gen_Init;
 
    ---------------

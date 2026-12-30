@@ -82,14 +82,14 @@ package Win32.crt.Io is
    function findfirst
      (filespec : Win32.PSTR;
       fileinfo : access finddata_t)
-      return Win32.LONG;
+      return Win32.INT_PTR;
 
    function findnext
-     (handle   : Win32.LONG;
+     (handle   : Win32.INT_PTR;
       fileinfo : access finddata_t)
       return Win32.INT;
 
-   function findclose (handle : Win32.LONG) return Win32.INT;
+   function findclose (handle : Win32.INT_PTR) return Win32.INT;
 
    function isatty (handle : Win32.INT) return Win32.INT;
 
@@ -153,10 +153,10 @@ package Win32.crt.Io is
       count  : Win32.UINT)
       return Win32.INT;
 
-   function get_osfhandle (filehandle : Win32.INT) return Win32.LONG;
+   function get_osfhandle (filehandle : Win32.INT) return Win32.INT_PTR;
 
    function open_osfhandle
-     (osfhandle : Win32.LONG;
+     (osfhandle : Win32.INT_PTR;
       flags     : Win32.INT)
       return Win32.INT;
 
