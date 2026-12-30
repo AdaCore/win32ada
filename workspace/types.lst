@@ -809,3 +809,9 @@ TRUSTEE_TYPE
 TRUSTEE_FORM
 SE_OBJECT_TYPE
 MULTIPLE_TRUSTEE_OPERATION
+Io.finddata_t
+Stat.struct_stat
+Stdio.fpos_t
+Timeb.timeb
+Types.time_t
+Utime.utimbuf
